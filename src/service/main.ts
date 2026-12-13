@@ -15,10 +15,10 @@ import { statusView } from './status-view.ts';
 import { parseStopTarget } from './stop.ts';
 import type { Snapshot } from '../shared/snapshot.ts';
 
-const port = Number(process.env.OPENCHAMBER_SERVICE_PORT);
-const token = process.env.OPENCHAMBER_SERVICE_TOKEN ?? '';
+const port = Number(process.env.SNAPYSHOCK_SERVICE_PORT ?? process.env.OPENCHAMBER_SERVICE_PORT);
+const token = process.env.SNAPYSHOCK_SERVICE_TOKEN ?? process.env.OPENCHAMBER_SERVICE_TOKEN ?? '';
 if (!port || !token) {
-  console.error('OPENCHAMBER_SERVICE_PORT and OPENCHAMBER_SERVICE_TOKEN are required');
+  console.error('SNAPYSHOCK_SERVICE_PORT and SNAPYSHOCK_SERVICE_TOKEN are required');
   process.exit(1);
 }
 
