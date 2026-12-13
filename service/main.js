@@ -1041,10 +1041,10 @@ var statusView = (snapshot, locale) => {
 };
 
 // src/service/main.ts
-var port = Number(process.env.OPENCHAMBER_SERVICE_PORT);
-var token = process.env.OPENCHAMBER_SERVICE_TOKEN ?? "";
+var port = Number(process.env.SNAPYSHOCK_SERVICE_PORT ?? process.env.OPENCHAMBER_SERVICE_PORT);
+var token = process.env.SNAPYSHOCK_SERVICE_TOKEN ?? process.env.OPENCHAMBER_SERVICE_TOKEN ?? "";
 if (!port || !token) {
-  console.error("OPENCHAMBER_SERVICE_PORT and OPENCHAMBER_SERVICE_TOKEN are required");
+  console.error("SNAPYSHOCK_SERVICE_PORT and SNAPYSHOCK_SERVICE_TOKEN are required");
   process.exit(1);
 }
 var IDLE_STOP_MS = 20000;
